@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Trip Games</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #1a1a2e;
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .app-container {
+            width: 90%;
+            max-width: 450px;
+            background: #16213e;
+            padding: 30px;
+            border-radius: 25px;
+            border: 2px solid #e94560;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+        }
+        .timer-bar {
+            font-size: 0.8rem;
+            color: #0f3460;
+            background: #e94560;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        h1 { font-size: 1.8rem; margin: 10px 0; color: #e94560; }
+        .description { font-size: 1.1rem; line-height: 1.5; color: #abd1c6; min-height: 80px; }
+        .joke-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #0f3460;
+        }
+        .joke-q { font-style: italic; color: #f9bc60; }
+        .joke-a { font-weight: bold; color: #e94560; margin-top: 10px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="timer-bar">Next Game in: <span id="countdown">--:--</span></div>
+    
+    <div id="game-display">
+        <h1 id="game-name">Loading Game...</h1>
+        <p id="game-info" class="description"></p>
+    </div>
+
+    <div class="joke-section">
+        <div class="joke-q" id="joke-q"></div>
+        <div class="joke-a" id="joke-a"></div>
+    </div>
+</div>
+
+<script>
+    // These are ONLY the activities from your uploaded images
+    const myGames = [
+        { name: "20 Questions", info: "Think of something. The others have 20 questions to guess what it is!" },
+        { name: "Would You Rather", info: "Take turns asking ridiculous 'Would you rather...' questions." },
+        { name: "License Plate Game", info: "Spot plates from each state. How many can you find this hour?" },
+        { name: "Alphabet Game", info: "Find words on road signs or billboards starting with each letter, A to Z." },
+        { name: "The Movie Game", info: "Name an actor, then take turns naming movies they've been in." },
+        { name: "Song Battle", info: "Pick a word. Go back and forth singing songs that feature that word." },
+        { name: "Fortunately, Unfortunately", info: "Tell a story by alternating 'Fortunately...' and 'Unfortunately...' sentences." },
+        { name: "Who's Most Likely To...", info: "Ask 'Who's most likely to...' and agree on the best answer." },
+        { name: "Story Builder", info: "Take turns adding to a story, one sentence at a time." },
+        { name: "The 'No Umm' Game", info: "Speak for a full minute without saying 'Umm', 'Uh', or 'Like'!" },
+        { name: "Color Car Search", info: "Look for Red, Green, Blue, Orange, Yellow, and Pink cars!" },
+        { name: "I Spy Road Trip", info: "Find: 10 Cameras, 5 Compasses, 6 Suns, 3 Suitcases, 4 Maps, 2 Car Keys, 4 Campers, 9 Vans, 2 Traffic Cones." }
+    ];
+
+    const myJokes = [
+        { q: "What is a tornado's favorite game to play?", a: "Twister!" },
+        { q: "How do we know that the ocean is friendly?", a: "It waves!" },
+        { q: "What animal is always at a baseball game?", a: "A bat." },
+        { q: "How do you talk to a giant?", a: "Use big words!" },
+        { q: "Why did the cookie go to the hospital?", a: "Because he felt crummy." },
+        { q: "Why was 6 afraid of 7?", a: "Because 7, 8, 9" },
+        { q: "What did the left eye say to the right eye?", a: "Between us, something smells!" },
+        { q: "What has ears but cannot hear?", a: "A cornfield." },
+        { q: "Why did the teddy bear say no to dessert?", a: "Because she was stuffed." },
+        { q: "Why did the dinosaur cross the road?", a: "Because the chicken wasn't born yet." },
+        { q: "What do you call an alligator with a vest?", a: "An investigator!" },
+        { q: "What did the zero say to the eight?", a: "Nice belt!" }
+    ];
+
+    function update() {
+        const now = new Date();
+        const h = now.getHours();
+        
+        // Select one game and one joke based on the hour
+        const game = myGames[h % myGames.length];
+        const joke = myJokes[h % myJokes.length];
+
+        document.getElementById('game-name').innerText = game.name;
+        document.getElementById('game-info').innerText = game.info;
+        document.getElementById('joke-q').innerText = joke.q;
+        document.getElementById('joke-a').innerText = joke.a;
+
+        // Timer calculation
+        const m = 59 - now.getMinutes();
+        const s = 59 - now.getSeconds();
+        document.getElementById('countdown').innerText = 
+            `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    setInterval(update, 1000);
+    update();
+</script>
+
+</body>
+</html>
